@@ -2,7 +2,7 @@ import { collectTextFromSse } from './sse.js'
 import { loadAuthTokens, type AuthLoaderOptions, type EffectiveAuth } from './auth.js'
 
 export const DEFAULT_CODEX_BASE_URL = 'https://chatgpt.com/backend-api/codex'
-export const DEFAULT_CODEX_MODEL = process.env.CODEX_MODEL ?? 'gpt-5.4'
+export const DEFAULT_CODEX_MODEL = process.env.CODEX_MODEL ?? 'gpt-5.6-luna'
 export const DEFAULT_CODEX_INSTRUCTIONS =
   'You are a helpful assistant. Reply concisely and follow the requested output format exactly.'
 

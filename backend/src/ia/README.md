@@ -7,7 +7,7 @@ Module portable pour appeler l'API Codex via les tokens OAuth ChatGPT.
 1. Configurer dans `.env` :
    ```
    CODEX_AUTH_FILE=.env.auth
-   CODEX_MODEL=gpt-5.4
+   CODEX_MODEL=gpt-5.6-luna
    ```
 
 2. Se connecter :
