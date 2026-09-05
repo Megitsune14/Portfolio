@@ -11,16 +11,16 @@ export interface SpotifyTrack {
   playedAt?: string; // For recently played tracks
 }
 
-export interface SpotifyUserToken {
-  accessToken: string;
-  refreshToken?: string | undefined;
-  expiresAt: number;
-}
-
 export interface SpotifyAuthResponse {
   isPlaying: boolean;
   message?: string;
   authenticated?: boolean;
+}
+
+export interface SpotifyUserToken {
+  accessToken: string;
+  expiresAt: number;
+  refreshToken?: string;
 }
 
 export interface SpotifyRecentlyPlayedResponse {

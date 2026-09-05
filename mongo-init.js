@@ -13,6 +13,8 @@ db.createUser(
     }
 );
 
+db.createCollection("portfolio_projects")
+db.createCollection("portfolio_social")
 db.createCollection("goals")
 db.createCollection("profiles")
 db.createCollection("weight_entries")
@@ -22,4 +24,5 @@ db.createCollection("spotify_plays")
 db.createCollection("spotify_snapshots")
 db.createCollection("spotify_sync_meta")
 db.createCollection("spotify_artists")
+db.createCollection("ia_mood_cache")
 db.createCollection("riot_stats")
