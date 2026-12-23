@@ -247,14 +247,14 @@ export async function fetchSummonerInfoFromApi(
     
     // 5. Maîtrises champion - un seul appel (liste complète) :
     //    - totaux (Total Mastery / Total Points) = somme sur tous les champions
-    //    - top 3 = les 3 premiers triés par championPoints (évite un 2e appel API / rate limit)
+    //    - top 5 = les 5 premiers triés par championPoints (évite un 2e appel API / rate limit)
     const allMasteryUrl = `https://${platform}.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-puuid/${puuid}`;
     const allMasteryEntries = (await makeRiotRequest(allMasteryUrl).catch(
       () => [] as RiotChampionMastery[],
     )) as RiotChampionMastery[];
     const topMasteryEntries = [...allMasteryEntries]
       .sort((a, b) => b.championPoints - a.championPoints)
-      .slice(0, 3);
+      .slice(0, 5);
 
     // 6. Récupérer le nom du champion et la version Data Dragon
     const [championData, version] = await Promise.all([
@@ -274,14 +274,14 @@ export async function fetchSummonerInfoFromApi(
       rank: rankData,
       icon: iconUrl,
       topMastery: {
-        // Top 3 champions (points de maîtrise les plus élevés)
+        // Top 5 champions (points de maîtrise les plus élevés)
         champions: topMasteryEntries.map(entry => ({
           championId: entry.championId.toString(),
           championName: championData[entry.championId.toString()] || `Champion ${entry.championId}`,
           masteryLevel: entry.championLevel,
           masteryPoints: entry.championPoints,
         })),
-        // Somme sur TOUS les champions du joueur (pas seulement le top 3)
+        // Somme sur TOUS les champions du joueur (pas seulement le top 5)
         totalLevel: allMasteryEntries.reduce((acc, entry) => acc + entry.championLevel, 0),
         totalPoints: allMasteryEntries.reduce((acc, entry) => acc + entry.championPoints, 0),
       }

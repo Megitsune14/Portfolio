@@ -4,7 +4,7 @@ import {
   BadAppleOverlay,
   BadAppleProvider,
 } from '@/components/easter-egg/BadAppleEasterEgg'
-import { BackgroundEffects } from '@/components/layout/BackgroundEffects'
+import { StarrySky } from '@/components/ds/StarrySky'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { HeroSection } from '@/components/sections/HeroSection'
@@ -20,8 +20,7 @@ function AppContent() {
   }, [])
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background">
-      <BackgroundEffects />
+    <StarrySky id="home" className="mg-home">
       <BadAppleContentWrapper>
         <Navbar />
         <main>
@@ -33,7 +32,7 @@ function AppContent() {
         <Footer />
       </BadAppleContentWrapper>
       <BadAppleOverlay />
-    </div>
+    </StarrySky>
   )
 }
 

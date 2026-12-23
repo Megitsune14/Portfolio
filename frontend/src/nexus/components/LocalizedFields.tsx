@@ -16,7 +16,7 @@ export function LocalizedInput({ label, value, onChange, placeholder }: Localize
       <Label>{label}</Label>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">English</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">English</span>
           <Input
             value={value.en}
             onChange={(e) => onChange({ ...value, en: e.target.value })}
@@ -24,7 +24,7 @@ export function LocalizedInput({ label, value, onChange, placeholder }: Localize
           />
         </div>
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">Français</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">Français</span>
           <Input
             value={value.fr}
             onChange={(e) => onChange({ ...value, fr: e.target.value })}
@@ -56,7 +56,7 @@ export function LocalizedTextarea({
       <Label>{label}</Label>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">English</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">English</span>
           <Textarea
             value={value.en}
             onChange={(e) => onChange({ ...value, en: e.target.value })}
@@ -65,7 +65,7 @@ export function LocalizedTextarea({
           />
         </div>
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">Français</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">Français</span>
           <Textarea
             value={value.fr}
             onChange={(e) => onChange({ ...value, fr: e.target.value })}

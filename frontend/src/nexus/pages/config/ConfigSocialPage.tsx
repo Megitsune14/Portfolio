@@ -20,6 +20,8 @@ import { AssetPicker } from '../../components/AssetPicker'
 import { LocalizedInput } from '../../components/LocalizedFields'
 import { useNexusPageTitle } from '../../layout/useNexusPageTitle'
 import type { NexusSocialLink } from '../../types/nexus'
+import { useConfirm } from '../../components/ConfirmProvider'
+import { ErrorText } from '../../components/ErrorText'
 
 const emptyOptionalLocalized = (): LocalizedStringOptional => ({ en: '', fr: '' })
 
@@ -45,14 +47,14 @@ function OptionalLocalizedUsername({
       <Label>{label}</Label>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">English</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">English</span>
           <Input
             value={value.en ?? ''}
             onChange={(e) => onChange({ ...value, en: e.target.value })}
           />
         </div>
         <div className="space-y-1.5">
-          <span className="text-xs font-medium text-muted-foreground uppercase">Français</span>
+          <span className="text-[13px]/[18px] font-medium text-muted-foreground">Français</span>
           <Input
             value={value.fr ?? ''}
             onChange={(e) => onChange({ ...value, fr: e.target.value })}
@@ -72,6 +74,7 @@ function normalizeUsername(value: LocalizedStringOptional): LocalizedStringOptio
 
 export function ConfigSocialPage() {
   useNexusPageTitle('Social')
+  const confirm = useConfirm()
   const { data, loading, refetch } = useFetch(getSocialLinks)
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<NexusSocialLink | null>(null)
@@ -130,10 +133,10 @@ export function ConfigSocialPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Social</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Social</h2>
           <p className="mt-1 text-sm text-muted-foreground">Liens réseaux sur le portfolio (EN / FR)</p>
         </div>
-        <Button onClick={openCreate} className="glow-primary">
+        <Button onClick={openCreate}>
           <Plus className="size-4" />
           Ajouter
         </Button>
@@ -141,7 +144,7 @@ export function ConfigSocialPage() {
 
       <Card className="glass overflow-hidden">
         <CardHeader>
-          <CardTitle className="font-heading">Liste</CardTitle>
+          <CardTitle>Liste</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {loading ? (
@@ -153,32 +156,32 @@ export function ConfigSocialPage() {
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border/60 text-left text-muted-foreground">
-                  <th className="px-4 py-3">Ordre</th>
-                  <th className="px-4 py-3">Nom</th>
-                  <th className="px-4 py-3">Username</th>
-                  <th className="px-4 py-3">Icône</th>
-                  <th className="px-4 py-3">URL</th>
-                  <th className="px-4 py-3">Actions</th>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Ordre</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Nom</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Username</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Icône</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">URL</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {links.map((link) => (
                   <tr key={link.id} className="border-b border-border/40">
-                    <td className="px-4 py-3">{link.order}</td>
-                    <td className="px-4 py-3 font-medium">{link.name.en}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{link.username?.en ?? '-'}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">{link.order}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 font-medium">{link.name.en}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 text-muted-foreground">{link.username?.en ?? '-'}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">
                       {link.icon ? (
                         <img src={resolvePublicAssetUrl(link.icon)} alt="" className="size-8 rounded object-cover" />
                       ) : (
                         '-'
                       )}
                     </td>
-                    <td className="max-w-xs truncate px-4 py-3 text-muted-foreground">
+                    <td className="max-w-xs truncate px-4 py-3 first:pl-6 last:pr-6 text-muted-foreground">
                       {link.url ?? '-'}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">
                       <div className="flex gap-1">
                         <Button variant="ghost" size="icon-sm" onClick={() => openEdit(link)}>
                           <Pencil className="size-4" />
@@ -187,7 +190,7 @@ export function ConfigSocialPage() {
                           variant="ghost"
                           size="icon-sm"
                           onClick={async () => {
-                            if (confirm('Supprimer ce lien ?')) {
+                            if (await confirm(`Le lien « ${link.name.fr} » sera supprimé définitivement.`)) {
                               await deleteSocialLink(link.id)
                               refetch()
                             }
@@ -235,7 +238,7 @@ export function ConfigSocialPage() {
               <Label>Ordre</Label>
               <Input type="number" value={form.order} onChange={(e) => setForm({ ...form, order: e.target.value })} />
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <ErrorText>{error}</ErrorText>}
             <Button onClick={handleSave} disabled={saving} className="w-full">
               Enregistrer
             </Button>

@@ -4,8 +4,8 @@
   "description": "Megitsune's portfolio - Full stack developer passionate about modern web development",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#9B5DF5",
+  "background_color": "#07070f",
+  "theme_color": "#8b5cf6",
   "orientation": "portrait-primary",
   "icons": [
     {

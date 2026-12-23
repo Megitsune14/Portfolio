@@ -2,7 +2,7 @@ import { getApiBaseUrl } from './apiBase'
 
 /** Public asset paths (served from /) */
 export const ASSETS = {
-  profileImage: '/profil-picture.png',
+  profileImage: '/megitsune-avatar.webp',
   favicon: '/favicon.png',
 } as const
 

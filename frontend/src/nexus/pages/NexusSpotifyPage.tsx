@@ -14,6 +14,7 @@ import { SpotifyPeriodFilters } from '../components/SpotifyPeriodFilters'
 import { SpotifyStatsCard } from '../components/SpotifyStatsCard'
 import { SpotifyTopsPanel } from '../components/SpotifyTopsPanel'
 import { defaultSpotifyPeriodSelection } from '../lib/spotifyPeriod'
+import { ErrorText } from '../components/ErrorText'
 import { useNexusPageTitle } from '../layout/useNexusPageTitle'
 import type { SpotifyPeriodSelection } from '../types/nexus'
 
@@ -44,7 +45,7 @@ export function NexusSpotifyPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Spotify</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Spotify</h2>
           <p className="mt-1 text-sm text-muted-foreground">Administration et statistiques</p>
         </div>
         <Button onClick={handleSync} disabled={syncing} variant="outline">
@@ -60,7 +61,7 @@ export function NexusSpotifyPage() {
           <>
             <span className="text-muted-foreground">
               Connexion :{' '}
-              <span className={s?.connected ? 'font-medium text-primary' : 'text-muted-foreground'}>
+              <span className={s?.connected ? 'font-medium text-accent' : 'text-muted-foreground'}>
                 {s?.connected
                   ? `Connecté · ${displayName ?? 'Compte'}`
                   : 'Non connecté'}
@@ -81,8 +82,10 @@ export function NexusSpotifyPage() {
       </div>
 
       {s?.sync.lastSyncError && (
-        <Card className="glass border-destructive/40">
-          <CardContent className="py-4 text-sm text-destructive">{s.sync.lastSyncError}</CardContent>
+        <Card className="glass border-destructive">
+          <CardContent>
+            <ErrorText>{s.sync.lastSyncError}</ErrorText>
+          </CardContent>
         </Card>
       )}
 
@@ -101,7 +104,7 @@ export function NexusSpotifyPage() {
       </div>
 
       <div className="space-y-3">
-        <h3 className="font-heading text-lg font-semibold">Tops</h3>
+        <h3 className="text-lg font-semibold">Tops</h3>
         <SpotifyTopsPanel
           selection={selection}
           wrapped={wrapped.data}

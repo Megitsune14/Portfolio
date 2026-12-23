@@ -1,0 +1,219 @@
+/* Megitsune design system: tokens, type classes and fonts. */
+:root, [data-theme="dark"] {
+  --bg-primary: #07070f; /* Page background. The main ground of each theme. */
+  --bg-secondary: #110d20; /* Alternate sections, cards and input fields on bg-primary. */
+  --surface-raised: #1a1430; /* What floats above a card: tooltip, dialog, toast, menu. */
+  --ink: #efeaff; /* Titles and body text on bg-primary, bg-secondary, surface-raised and violet-faint. */
+  --ink-muted: #aca2cd; /* Secondary text, captions and placeholders on bg-primary, bg-secondary, surface-raised and violet-faint. */
+  --violet-faint: #2a1f4d; /* Quietest violet fill: badges, ghost hover, selected row. Text on it is ink, ink-muted or violet-bright. */
+  --violet-line: #3d2d6e; /* Decorative borders and dividers of cards. Never the only sign that something is a control. */
+  --violet-control: #7a5dca; /* Borders of controls: inputs, outline buttons, the navbar. At least 3:1 on all three grounds. */
+  --violet: #8b5cf6; /* The main action fill, at most one per view. Text and icons on it are on-violet. Not a text colour. */
+  --violet-hover: #a78bfa; /* Hover and pressed state of a violet fill. Text on it is on-violet. */
+  --on-violet: #07070f; /* Text and icons on violet, violet-hover and nebula. */
+  --violet-bright: #c4b0ff; /* Links, active nav item, event titles and icons, on bg-primary, bg-secondary, surface-raised and violet-faint. */
+  --nebula: #c77dff; /* The pink side of violet: approve, live status, event highlight. Text on bg-primary, bg-secondary and surface-raised, or a fill under on-violet. */
+  --danger: #f58ad8; /* Destructive action or error, always with an icon and a word. Text on bg-primary, bg-secondary and surface-raised. */
+  --focus-ring: var(--violet-bright); /* Keyboard focus: solid 2px ring with a 2px gap. */
+  --ink-soft: #d3caec; /* Longer running text on the sky or on a card. */
+  --star-bright: #efeaff; /* Brightest star dots of the StarrySky. Decorative. */
+  --star-violet: #b06bff; /* Violet star dots of the StarrySky, the most common. Decorative. */
+  --star-orchid: #c77dff; /* Pink-violet star dots of the StarrySky. Decorative. */
+  --star-glow: #a041f0; /* Soft halo around the nearer stars of the StarrySky. Decorative. */
+  --shadow-navbar: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.06); /* The floating navbar only. */
+  --shadow-card: 0 12px 32px rgba(0,0,0,0.35); /* Cards resting on the page. */
+  --glow-violet: 0 0 24px rgba(139,92,246,0.45); /* Hover of the main action, avatar halo. One glow per view. */
+}
+[data-theme="light"] {
+  --bg-primary: #f8f6ff;
+  --bg-secondary: #ede8fb;
+  --surface-raised: #ffffff;
+  --ink: #150e2b;
+  --ink-muted: #564b7a;
+  --violet-faint: #ddd3f7;
+  --violet-line: #c9baf0;
+  --violet-control: #7d5ccb;
+  --violet: #6d3be0;
+  --violet-hover: #5727c4;
+  --on-violet: #ffffff;
+  --violet-bright: #5423c2;
+  --nebula: #8e2bb8;
+  --danger: #9d1572;
+  --focus-ring: var(--violet-bright);
+  --ink-soft: #564b7a;
+  --star-bright: #3b2a7a;
+  --star-violet: #6d3be0;
+  --star-orchid: #a23fd0;
+  --star-glow: #9b6bf5;
+  --shadow-navbar: 0 8px 32px rgba(21,14,43,0.06), 0 0 0 1px rgba(109,59,224,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+  --shadow-card: 0 12px 32px rgba(84,35,194,0.08);
+  --glow-violet: 0 0 24px rgba(109,59,224,0.25);
+}
+:root {
+  --space-1: 4px; /* Icon to icon in the navbar. */
+  --space-2: 8px; /* Icon to label, badge row. */
+  --space-3: 12px; /* Navbar vertical padding, tooltip padding. */
+  --space-4: 16px; /* Navbar offset from the top, button side padding. */
+  --space-6: 24px; /* Card padding, navbar side padding. */
+  --space-8: 32px; /* Gap between nav links and between cards. */
+  --space-12: 48px; /* Between blocks of one section. */
+  --space-24: 96px; /* Between page sections. */
+  --event-cut: 12px; /* Length of the diagonal corner cut on every event surface. */
+  --radius-sm: 8px; /* Icon button hover, small fields. */
+  --radius-md: 12px; /* Buttons, inputs. */
+  --radius-lg: 16px; /* Navbar, cards. */
+  --radius-full: 999px; /* Badges, avatar, round accept and decline buttons. */
+  --font-sans: "Mali", "Mali Fallback", system-ui, sans-serif;
+  --font-event: "Megitsune Burst", "Chakra Petch", Impact, sans-serif;
+  --font-event-text: "Chakra Petch", "Mali", system-ui, sans-serif;
+  --text-display: 700 64px/80px var(--font-sans); /* Hero name, once per page. */
+  --text-heading: 700 32px/40px var(--font-sans); /* Section titles. */
+  --text-title: 700 20px/28px var(--font-sans); /* Card and panel titles. */
+  --text-body: 500 16px/26px var(--font-sans); /* Running text. Weight 500: thinner strokes get lost on black. */
+  --text-label: 600 14px/20px var(--font-sans); /* Navigation, buttons, form labels. */
+  --text-caption: 600 13px/18px var(--font-sans); /* Metadata, badges, timestamps. */
+  --text-event-hero: 400 72px/72px var(--font-event); /* Full-screen announcement, in capitals, six words at most. */
+  --text-event-title: 400 28px/32px var(--font-event); /* Title of an event dialog or toast, in capitals. */
+  --text-event-action: 700 16px/20px var(--font-event-text); /* Accept and decline labels inside an event dialog. */
+  --text-event-text: 500 14px/20px var(--font-event-text); /* Tooltip text and the message of an event. Never for page copy. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 80px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.event-hero {
+  font-family: var(--font-event);
+  font-size: 72px;
+  line-height: 72px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.event-title {
+  font-family: var(--font-event);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.event-action {
+  font-family: var(--font-event-text);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.event-text {
+  font-family: var(--font-event-text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+@font-face {
+  font-family: "Mali";
+  src: url("./fonts/Mali-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mali";
+  src: url("./fonts/Mali-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mali";
+  src: url("./fonts/Mali-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Same width and height as Mali (measured), so the text does not reflow when Mali arrives. */
+@font-face {
+  font-family: "Mali Fallback";
+  src: local("Arial"), local("Roboto");
+  font-weight: 500;
+  size-adjust: 111.24%;
+  ascent-override: 94.39%;
+  descent-override: 22.47%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mali Fallback";
+  src: local("Arial Bold"), local("Roboto Bold");
+  font-weight: 600;
+  size-adjust: 105.22%;
+  ascent-override: 99.79%;
+  descent-override: 23.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mali Fallback";
+  src: local("Arial Bold"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 106.16%;
+  ascent-override: 98.91%;
+  descent-override: 23.55%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Megitsune Burst";
+  src: url("./fonts/MegitsuneBurst-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("./fonts/ChakraPetch-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("./fonts/ChakraPetch-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

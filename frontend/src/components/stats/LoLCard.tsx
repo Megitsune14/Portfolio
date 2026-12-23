@@ -1,151 +1,81 @@
-import { Swords } from 'lucide-react'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Skeleton } from '@/components/ui/skeleton'
+import { CardPlaceholder } from '@/components/sections/Section'
 import {
-  StatCardHeader,
-  StatChampionRow,
-  StatDivider,
-  StatGrid,
-  StatItem,
-  StatPanel,
-  StatRankBanner,
-  StatSection,
-  statCardClass,
-} from '@/components/stats/StatCardUi'
+  BrandTile,
+  LiveCard,
+  LiveFact,
+  LiveLabel,
+  LiveRule,
+} from '@/components/stats/LiveCard'
 import { useFetch } from '@/hooks/useFetch'
 import { useTranslation } from '@/i18n/I18nProvider'
 import { getRiotStats } from '@/lib/api'
+import { BRAND_GLYPHS } from '@/lib/brandGlyphs'
 import { formatRankLabel } from '@/lib/lol'
 
 export function LoLCard() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const { data, error, loading } = useFetch(getRiotStats)
 
-  if (loading) {
-    return (
-      <Card className={statCardClass}>
-        <CardHeader>
-          <Skeleton className="h-11 w-full" />
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Skeleton className="h-16 rounded-xl" />
-            <Skeleton className="h-16 rounded-xl" />
-          </div>
-          <Skeleton className="h-24 rounded-xl" />
-          <Skeleton className="h-28 rounded-xl" />
-        </CardContent>
-      </Card>
-    )
-  }
+  if (loading) return <CardPlaceholder height={451} />
+
+  const tile = <BrandTile glyph={BRAND_GLYPHS.leagueoflegends} />
 
   if (error || !data) {
     return (
-      <Card className={statCardClass}>
-        <CardHeader>
-          <StatCardHeader
-            icon={<Swords className="size-5 text-primary" />}
-            title={t('stats.lol.title')}
-          />
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">{t('stats.lol.unavailable')}</p>
-        </CardContent>
-      </Card>
+      <LiveCard before={tile} title={t('stats.lol.title')}>
+        <p>{t('stats.lol.unavailable')}</p>
+      </LiveCard>
     )
   }
 
-  const topChampions = data.topMastery.champions.slice(0, 3)
+  const { rank, topMastery } = data
+  const champions = topMastery.champions.slice(0, 5)
+  const number = (value: number) => value.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US')
 
   return (
-    <Card className={statCardClass}>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-4">
-          <StatCardHeader
-            accent="gold"
-            icon={
-              data.icon ? (
-                <img src={data.icon} alt="" className="size-full object-cover" />
-              ) : (
-                <Swords className="size-5 text-(--gold)" />
-              )
-            }
-            title={t('stats.lol.title')}
-            subtitle={data.riotId}
-          />
-          <div className="shrink-0 text-right">
-            <p className="text-xs text-muted-foreground">{t('stats.lol.level')}</p>
-            <p className="text-2xl font-bold font-heading text-(--gold)">
-              {data.summonerLevel}
-            </p>
-          </div>
+    <LiveCard
+      before={tile}
+      title={t('stats.lol.title')}
+      subtitle={data.riotId}
+      after={
+        <div className="mg-stat__level">
+          <LiveLabel>{t('stats.lol.level')}</LiveLabel>
+          <p>{data.summonerLevel}</p>
         </div>
-      </CardHeader>
-
-      <CardContent className="space-y-6 pt-0">
-        <StatDivider />
-
-        <StatSection title={t('stats.lol.mastery')}>
-          <StatGrid>
-            <StatItem
-              label={t('stats.lol.masteryLevels')}
-              value={data.topMastery.totalLevel.toLocaleString()}
-              highlight
-              tone="gold"
-            />
-            <StatItem
-              label={t('stats.lol.masteryPoints')}
-              value={data.topMastery.totalPoints.toLocaleString()}
-              tone="accent"
-            />
-          </StatGrid>
-        </StatSection>
-
-        {topChampions.length > 0 && (
+      }
+    >
+      <div className="mg-stat__trio">
+        <LiveFact label={t('stats.lol.mastery')}>{number(topMastery.totalLevel)}</LiveFact>
+        <LiveFact label={t('stats.lol.points')}>{number(topMastery.totalPoints)}</LiveFact>
+        <LiveFact label={t('stats.lol.rank')}>
+          {rank ? formatRankLabel(rank) : t('stats.lol.unranked')}
+        </LiveFact>
+        {rank && (
           <>
-            <StatDivider />
-            <StatSection title={t('stats.lol.topChampions')}>
-              <ul className="space-y-3">
-                {topChampions.map((champion, index) => (
-                  <StatChampionRow
-                    key={champion.championId}
-                    rank={index + 1}
-                    name={champion.championName}
-                    masteryLevel={champion.masteryLevel}
-                    masteryPoints={champion.masteryPoints}
-                    masteryLabel={t('stats.lol.championMastery')}
-                    pointsLabel={t('stats.lol.championPoints')}
-                  />
-                ))}
-              </ul>
-            </StatSection>
+            <LiveFact label={t('stats.lol.lp')}>{rank.lp}</LiveFact>
+            <LiveFact label={t('stats.lol.record')}>{`${rank.wins} / ${rank.losses}`}</LiveFact>
+            <LiveFact label={t('stats.lol.winRate')}>{rank.winRate}</LiveFact>
           </>
         )}
-
-        <StatDivider />
-
-        {data.rank ? (
-          <StatRankBanner
-            label={t('stats.lol.rank')}
-            rank={formatRankLabel(data.rank)}
-            lp={data.rank.lp}
-            record={`${data.rank.wins} / ${data.rank.losses}`}
-            winRate={data.rank.winRate}
-            lpLabel={t('stats.lol.lp')}
-            recordLabel={t('stats.lol.record')}
-            winRateLabel={t('stats.lol.winRate')}
-          />
-        ) : (
-          <StatPanel className="border-primary/30" tone="primary">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              {t('stats.lol.rank')}
-            </p>
-            <p className="mt-1 text-2xl font-bold font-heading text-muted-foreground">
-              {t('stats.lol.unranked')}
-            </p>
-          </StatPanel>
-        )}
-      </CardContent>
-    </Card>
+      </div>
+      {champions.length > 0 && (
+        <>
+          <LiveRule />
+          <LiveLabel>{t('stats.lol.topChampions')}</LiveLabel>
+          <ul className="mg-stat__list">
+            {champions.map((champion, index) => (
+              <li key={champion.championId} className="mg-champion__row">
+                <span className="mg-champion__rank">{index + 1}</span>
+                <span className="mg-champion__name">{champion.championName}</span>
+                <span className="mg-champion__mastery">
+                  {t('stats.lol.championMastery', { level: champion.masteryLevel })}
+                </span>
+                <span className="mg-champion__points">{number(champion.masteryPoints)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </LiveCard>
   )
 }

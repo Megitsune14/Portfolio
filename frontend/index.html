@@ -47,8 +47,8 @@
     <meta property="twitter:site" content="@Megitsune" />
 
     <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" content="#faf6f0" />
-    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <meta name="theme-color" content="#07070f" />
+    <meta name="msapplication-TileColor" content="#8b5cf6" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
 
     <!-- Geo Tags -->
@@ -61,13 +61,21 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="//api.megitsune.xyz" />
 
+    <!-- Hero portrait -->
+    <link rel="preload" href="/megitsune-avatar.webp" as="image" />
+
+    <!-- Main font, needed for the first paint -->
+    <link rel="preload" href="/src/styles/fonts/Mali-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/styles/fonts/Mali-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/styles/fonts/Mali-700.woff2" as="font" type="font/woff2" crossorigin />
+
     <!-- Theme (before paint to avoid flash) -->
     <script>
       (function () {
         const stored = localStorage.getItem("theme")
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
         const theme = stored ?? (prefersDark ? "dark" : "light")
-        if (theme === "dark") document.documentElement.classList.add("dark")
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark"
       })()
     </script>
 

@@ -16,9 +16,11 @@ import { useFetch } from '@/hooks/useFetch'
 import { deleteWeight, getWeights, postWeight, putWeight } from '../../api/nexusApi'
 import { useNexusPageTitle } from '../../layout/useNexusPageTitle'
 import type { NexusWeightEntry } from '../../types/nexus'
+import { useConfirm } from '../../components/ConfirmProvider'
 
 export function GoalsWeightsPage() {
   useNexusPageTitle('Pesées')
+  const confirm = useConfirm()
   const { data, loading, refetch } = useFetch(getWeights)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<NexusWeightEntry | null>(null)
@@ -64,7 +66,7 @@ export function GoalsWeightsPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Supprimer cette pesée ?')) return
+    if (!(await confirm('Cette pesée sera supprimée définitivement.'))) return
     await deleteWeight(id)
     refetch()
   }
@@ -75,10 +77,10 @@ export function GoalsWeightsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Pesées</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Pesées</h2>
           <p className="mt-1 text-sm text-muted-foreground">Suivi du poids au fil du temps</p>
         </div>
-        <Button onClick={openCreate} className="glow-primary">
+        <Button onClick={openCreate}>
           <Plus className="size-4" />
           Ajouter
         </Button>
@@ -86,7 +88,7 @@ export function GoalsWeightsPage() {
 
       <Card className="glass">
         <CardHeader>
-          <CardTitle className="font-heading">Historique</CardTitle>
+          <CardTitle>Historique</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -101,11 +103,11 @@ export function GoalsWeightsPage() {
               {entries.map((entry) => (
                 <li
                   key={entry._id}
-                  className="flex items-center justify-between rounded-lg border border-primary/25 px-4 py-3"
+                  className="flex items-center justify-between rounded-lg border border-border px-4 py-3"
                 >
                   <div>
-                    <p className="font-semibold font-heading">{entry.weightKg} kg</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="font-semibold">{entry.weightKg} kg</p>
+                    <p className="text-[13px]/[18px] text-muted-foreground">
                       {new Date(entry.measuredAt).toLocaleString('fr-FR')}
                       {entry.note ? ` · ${entry.note}` : ''}
                     </p>

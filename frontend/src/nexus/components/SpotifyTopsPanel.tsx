@@ -97,20 +97,20 @@ function RecentPlaysList({ items }: { items: NexusSpotifyRecentPlay[] }) {
       {items.map((item) => (
         <li
           key={`${item.trackId}-${item.playedAt}`}
-          className="flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-3 py-2.5"
+          className="flex items-center gap-3 rounded-xl border border-border px-3 py-2.5"
         >
           {item.image ? (
             <img src={item.image} alt="" className="size-10 shrink-0 rounded-md object-cover" />
           ) : (
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent/15 text-accent">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary text-accent">
               <Disc3 className="size-4" />
             </div>
           )}
           <span className="min-w-0 flex-1">
             <span className="block truncate font-medium">{item.name}</span>
-            <span className="block truncate text-xs text-muted-foreground">{item.artist}</span>
+            <span className="block truncate text-[13px]/[18px] text-muted-foreground">{item.artist}</span>
           </span>
-          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+          <span className="shrink-0 text-[13px]/[18px] tabular-nums text-muted-foreground">
             {formatPlayedAt(item.playedAt)}
           </span>
         </li>
@@ -137,15 +137,14 @@ function TopRankList({ items, kind }: { items: RankItem[]; kind: TopKind }) {
           <li
             key={item.id}
             className={cn(
-              'flex items-center gap-3 rounded-xl border px-3 py-2.5',
-              isTracks ? 'border-accent/30 bg-accent/5' : 'border-primary/30 bg-primary/5',
+              'flex items-center gap-3 rounded-xl border border-border px-3 py-2.5',
             )}
           >
             <span
               className={cn(
-                'flex size-8 shrink-0 items-center justify-center rounded-lg font-heading text-sm font-bold',
+                'flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
                 index === 0
-                  ? 'bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-(--gold)'
+                  ? 'bg-nebula/18 text-nebula'
                   : 'bg-muted text-muted-foreground',
               )}
             >
@@ -157,7 +156,7 @@ function TopRankList({ items, kind }: { items: RankItem[]; kind: TopKind }) {
               <div
                 className={cn(
                   'flex size-10 shrink-0 items-center justify-center rounded-md',
-                  isTracks ? 'bg-accent/15 text-accent' : 'bg-primary/15 text-primary',
+                  'bg-secondary text-accent',
                 )}
               >
                 {isTracks ? <Disc3 className="size-4" /> : <Mic2 className="size-4" />}
@@ -166,11 +165,11 @@ function TopRankList({ items, kind }: { items: RankItem[]; kind: TopKind }) {
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">{item.name}</span>
               {item.subtitle && (
-                <span className="block truncate text-xs text-muted-foreground">{item.subtitle}</span>
+                <span className="block truncate text-[13px]/[18px] text-muted-foreground">{item.subtitle}</span>
               )}
             </span>
             {item.count != null && (
-              <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+              <span className="shrink-0 text-[13px]/[18px] tabular-nums text-muted-foreground">
                 {item.count} écoute{item.count > 1 ? 's' : ''}
               </span>
             )}
@@ -200,7 +199,7 @@ function ViewGroup({
 
   return (
     <div className="space-y-1">
-      <p className="px-3 pt-2 text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
+      <p className="px-3 pt-2 text-[13px]/[18px] font-semibold text-muted-foreground">
         {title}
       </p>
       {views.map((view) => {
@@ -215,21 +214,21 @@ function ViewGroup({
             className={cn(
               'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
               active
-                ? 'bg-primary/15 text-primary ring-1 ring-primary/30'
+                ? 'bg-secondary text-accent'
                 : 'text-foreground hover:bg-muted',
             )}
           >
             <span
               className={cn(
                 'flex size-8 shrink-0 items-center justify-center rounded-lg',
-                isTracks ? 'bg-accent/15 text-accent' : 'bg-primary/15 text-primary',
+                'bg-secondary text-accent',
               )}
             >
               {isTracks ? <Disc3 className="size-4" /> : <Mic2 className="size-4" />}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">{view.label}</span>
-              <span className="block text-xs text-muted-foreground">
+              <span className="block text-[13px]/[18px] text-muted-foreground">
                 {count} entrée{count > 1 ? 's' : ''}
               </span>
             </span>
@@ -359,8 +358,8 @@ export function SpotifyTopsPanel({
         <div ref={leftCardRef} className="lg:sticky lg:top-6">
           <Card className="glass flex flex-col">
             <CardHeader className="pb-2">
-              <CardTitle className="font-heading text-base">Classements</CardTitle>
-              <p className="text-xs text-muted-foreground">
+              <CardTitle>Classements</CardTitle>
+              <p className="text-[13px]/[18px] text-muted-foreground">
                 Actuellement = période sélectionnée · autres = tops Spotify
               </p>
             </CardHeader>
@@ -390,7 +389,7 @@ export function SpotifyTopsPanel({
           style={cardHeight > 0 ? { height: cardHeight } : undefined}
         >
           <CardHeader className="shrink-0 border-b border-border/40 pb-4">
-            <CardTitle className="font-heading text-lg">{detailMeta.title}</CardTitle>
+            <CardTitle className="text-lg">{detailMeta.title}</CardTitle>
             <p className="text-sm text-muted-foreground">{detailMeta.subtitle}</p>
           </CardHeader>
           <CardContent className="flex min-h-0 flex-1 flex-col overflow-hidden pt-4 pb-6">
@@ -402,7 +401,7 @@ export function SpotifyTopsPanel({
       {isCurrentMonth && (
         <Card className="glass">
           <CardHeader className="border-b border-border/40 pb-4">
-            <CardTitle className="font-heading text-lg">10 dernières écoutes</CardTitle>
+            <CardTitle className="text-lg">10 dernières écoutes</CardTitle>
             <p className="text-sm text-muted-foreground">Ce mois-ci · historique local</p>
           </CardHeader>
           <CardContent className="pt-4">

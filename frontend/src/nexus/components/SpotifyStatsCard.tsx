@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StatGrid, StatItem } from '@/components/stats/StatCardUi'
-import { SpotifyMoodCards } from './SpotifyMoodCards'
 import {
   formatListeningHoursMinutes,
   isCurrentMonthSelection,
@@ -32,7 +31,7 @@ export function SpotifyStatsCard({
   return (
     <Card className="glass">
       <CardHeader className="pb-2">
-        <CardTitle className="font-heading text-base">Statistiques · {periodLabel}</CardTitle>
+        <CardTitle>Statistiques · {periodLabel}</CardTitle>
       </CardHeader>
       <CardContent>
         {loading ? (
@@ -46,24 +45,6 @@ export function SpotifyStatsCard({
               <Skeleton className="h-20 rounded-xl" />
               {showTodayPlays ? <Skeleton className="h-20 rounded-xl" /> : null}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <StatItem
-                label="Mood du jour"
-                value={
-                  <span className="text-base font-normal text-muted-foreground">Analyse en cours</span>
-                }
-                tone="gold"
-                className="min-h-20"
-              />
-              <StatItem
-                label="Mood du mois"
-                value={
-                  <span className="text-base font-normal text-muted-foreground">Analyse en cours</span>
-                }
-                tone="gold"
-                className="min-h-20"
-              />
-            </div>
           </div>
         ) : (
           <div className="space-y-3">
@@ -71,12 +52,10 @@ export function SpotifyStatsCard({
               <StatItem
                 label="Total écoutes"
                 value={totalPlays.toLocaleString('fr-FR')}
-                tone="accent"
               />
               <StatItem
                 label={periodPlaysLabel(selection, periodLabel)}
                 value={periodPlays.toLocaleString('fr-FR')}
-                tone="primary"
               />
               <StatItem
                 label="Jour le plus actif"
@@ -85,7 +64,7 @@ export function SpotifyStatsCard({
                     <span className="block space-y-1">
                       <span className="block">{activeDay.label}</span>
                       {activeDayListeningMs > 0 ? (
-                        <span className="block text-base font-medium text-muted-foreground">
+                        <span className="block text-sm font-semibold text-muted-foreground">
                           {formatListeningHoursMinutes(activeDayListeningMs)}
                         </span>
                       ) : null}
@@ -94,12 +73,10 @@ export function SpotifyStatsCard({
                     '—'
                   )
                 }
-                tone="gold"
               />
               <StatItem
                 label="Temps d'écoute"
                 value={listeningMs > 0 ? formatListeningHoursMinutes(listeningMs) : '—'}
-                tone="accent"
               />
               {showTodayPlays ? (
                 <StatItem
@@ -109,7 +86,7 @@ export function SpotifyStatsCard({
                       <span className="block space-y-1">
                         <span className="block">{todayPlays.count.toLocaleString('fr-FR')}</span>
                         {todayPlays.estimatedListeningMs > 0 ? (
-                          <span className="block text-base font-medium text-muted-foreground">
+                          <span className="block text-sm font-semibold text-muted-foreground">
                             {formatListeningHoursMinutes(todayPlays.estimatedListeningMs)}
                           </span>
                         ) : null}
@@ -118,11 +95,9 @@ export function SpotifyStatsCard({
                       '—'
                     )
                   }
-                  tone="primary"
                 />
               ) : null}
             </StatGrid>
-            <SpotifyMoodCards />
           </div>
         )}
       </CardContent>

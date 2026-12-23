@@ -1,46 +1,9 @@
-import type { ReactNode } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { BrandIcon, Icon } from '@/components/ds/Glyph'
 import { resolvePublicAssetUrl } from '@/lib/assets'
+import { BRAND_GLYPHS, findBrandGlyph } from '@/lib/brandGlyphs'
 import { cn } from '@/lib/utils'
 
-export const portfolioCardClass = 'glass stat-card'
-
-type PortfolioAccent = 'primary' | 'gold' | 'accent'
-
-const accentIconStyles: Record<PortfolioAccent, string> = {
-  primary: 'bg-primary/15 text-primary ring-primary/35',
-  gold: 'bg-[color-mix(in_srgb,var(--gold)_14%,transparent)] text-(--gold) ring-(--gold)/40',
-  accent: 'bg-accent/12 text-accent ring-accent/35',
-}
-
-export function PortfolioSectionTitle({ children }: { children: ReactNode }) {
-  return (
-    <div className="text-center">
-      <h2 className="text-2xl font-bold font-heading tracking-tight sm:text-3xl">{children}</h2>
-    </div>
-  )
-}
-
-export function PortfolioEmptyState({ message }: { message: string }) {
-  return (
-    <div className={cn(portfolioCardClass, 'mt-14 px-6 py-8 text-center')}>
-      <p className="text-sm text-muted-foreground">{message}</p>
-    </div>
-  )
-}
-
-export function PortfolioCardDivider() {
-  return (
-    <div
-      className="h-px w-full border-0"
-      style={{
-        background:
-          'linear-gradient(to right, transparent, color-mix(in srgb, var(--accent) 35%, transparent), color-mix(in srgb, var(--gold) 45%, transparent), color-mix(in srgb, var(--primary) 35%, transparent), transparent)',
-      }}
-    />
-  )
-}
-
+/** One line per category, e.g. "Backend : Node.js, Hono". */
 function parseProjectStack(techStack: string) {
   return techStack
     .split(/\r?\n/)
@@ -48,19 +11,37 @@ function parseProjectStack(techStack: string) {
     .filter(Boolean)
     .map((line) => {
       const colon = line.indexOf(':')
-      if (colon === -1) {
-        return { category: null as string | null, tags: [line] }
+      if (colon === -1) return { category: null, tags: [line] }
+
+      return {
+        category: line.slice(0, colon).trim(),
+        tags: line
+          .slice(colon + 1)
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean),
       }
-
-      const category = line.slice(0, colon).trim()
-      const tags = line
-        .slice(colon + 1)
-        .split(',')
-        .map((tag) => tag.trim())
-        .filter(Boolean)
-
-      return { category, tags }
     })
+}
+
+function StackTag({ tag }: { tag: string }) {
+  // a state rather than a technology
+  if (/^(in progress|en cours)$/i.test(tag)) {
+    return (
+      <span className="mg-badge mg-badge--outline">
+        {tag.charAt(0).toUpperCase() + tag.slice(1).toLowerCase()}
+      </span>
+    )
+  }
+  return <span className="mg-badge">{tag}</span>
+}
+
+function isGitHub(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '') === 'github.com'
+  } catch {
+    return false
+  }
 }
 
 export function ProjectCard({
@@ -69,164 +50,137 @@ export function ProjectCard({
   techStack,
   imageUrl,
   links,
-  linksLabel,
+  featured,
+  loading,
 }: {
   title: string
   description: string
   techStack: string
   imageUrl?: string
   links: { label: string; url: string }[]
-  linksLabel: string
+  featured?: boolean
+  loading?: boolean
 }) {
   const stack = parseProjectStack(techStack)
 
-  return (
-    <article
-      className={cn(
-        portfolioCardClass,
-        'group flex h-full flex-col p-5 transition-all duration-300 sm:p-6',
-        'hover:-translate-y-1 hover:border-primary/50',
-        'hover:shadow-[0_0_30px_color-mix(in_srgb,var(--primary)_15%,transparent)]',
-      )}
-    >
-      {imageUrl && (
-        <div className="mb-4 overflow-hidden rounded-lg border border-border/50">
-          <img
-            src={resolvePublicAssetUrl(imageUrl)}
-            alt=""
-            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+  const about = (
+    <>
+      {imageUrl && <img src={resolvePublicAssetUrl(imageUrl)} alt="" className="mg-project__cover" />}
+      <h3>{title}</h3>
+      {description && <p className="mg-project__text">{description}</p>}
+    </>
+  )
+
+  const side = (
+    <>
+      {stack.length > 0 && (
+        <div className="mg-project__stack">
+          {stack.map((row) => (
+            <div key={`${row.category}-${row.tags.join()}`} className="mg-project__row">
+              {row.category && <p>{row.category}</p>}
+              <div className="mg-project__tags">
+                {row.tags.map((tag) => (
+                  <StackTag key={tag} tag={tag} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
-
-      <header>
-        <h3 className="font-heading text-xl font-semibold tracking-tight">{title}</h3>
-        {description && (
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-        )}
-      </header>
-
-      {stack.length > 0 && (
-      <div className="mt-5 space-y-2.5">
-        {stack.map((row) => (
-          <div
-            key={`${row.category ?? 'line'}-${row.tags.join(',')}`}
-            className="rounded-lg border border-border/50 bg-background/30 px-3.5 py-2.5"
-          >
-            {row.category && (
-              <p className="text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
-                {row.category}
-              </p>
-            )}
-            <div className={cn('flex flex-wrap gap-1.5', row.category && 'mt-2')}>
-              {row.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md border border-primary/25 bg-primary/8 px-2 py-0.5 text-xs font-medium text-foreground/90"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      )}
-
       {links.length > 0 && (
-        <footer className="mt-auto pt-5">
-          <PortfolioCardDivider />
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
-              {linksLabel}
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {links.map((link, linkIndex) => (
-                <span key={`${link.label}-${link.url}`} className="inline-flex items-center gap-2">
-                  {linkIndex > 0 && (
-                    <span className="text-muted-foreground/40" aria-hidden>
-                      ·
-                    </span>
-                  )}
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-primary/80 hover:underline"
-                  >
-                    {link.label}
-                    <ExternalLink className="size-3.5 opacity-70" />
-                  </a>
-                </span>
-              ))}
-            </div>
-          </div>
-        </footer>
+        <div className="mg-project__links">
+          {links.map((link) => (
+            <a
+              key={`${link.label}-${link.url}`}
+              className="mg-out"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isGitHub(link.url) ? (
+                <BrandIcon glyph={BRAND_GLYPHS.github} size={16} />
+              ) : (
+                <Icon name="link" />
+              )}
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </>
+  )
+
+  return (
+    <article
+      aria-hidden={loading}
+      className={cn('mg-card mg-project', featured && 'mg-project--big', loading && 'mg-placeholder')}
+    >
+      {featured ? (
+        <>
+          <div className="mg-project__about">{about}</div>
+          <div className="mg-project__side">{side}</div>
+        </>
+      ) : (
+        <>
+          {about}
+          {side}
+        </>
       )}
     </article>
   )
 }
 
-const SOCIAL_ACCENT_CYCLE: PortfolioAccent[] = ['primary', 'accent', 'gold']
-
 export function SocialCard({
-  index,
   name,
+  brand,
   username,
   url,
   icon,
+  loading,
 }: {
-  index: number
   name: string
+  /** Name used to look up the glyph, the same in every language. */
+  brand: string
   username?: string
   url?: string
   icon?: string
+  loading?: boolean
 }) {
-  const accent = SOCIAL_ACCENT_CYCLE[index % SOCIAL_ACCENT_CYCLE.length]!
-  const initial = name.charAt(0).toUpperCase()
+  const glyph = findBrandGlyph(brand)
 
   const content = (
-    <div
-      className={cn(
-        'flex h-full items-center gap-4 rounded-xl border px-4 py-3.5 transition-all duration-300',
-        accent === 'primary' && 'border-primary/30 bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]',
-        accent === 'gold' && 'border-(--gold)/30 bg-[color-mix(in_srgb,var(--gold)_5%,transparent)]',
-        accent === 'accent' && 'border-accent/30 bg-[color-mix(in_srgb,var(--accent)_6%,transparent)]',
-        url && 'group hover:-translate-y-0.5 hover:border-primary/45',
-      )}
-    >
-      <div
-        className={cn(
-          'flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl font-heading text-base font-bold',
-          !icon && cn('ring-1', accentIconStyles[accent]),
-        )}
-      >
-        {icon ? (
-          <img src={resolvePublicAssetUrl(icon)} alt="" className="size-9 object-contain" />
+    <>
+      <span className="mg-tile">
+        {glyph ? (
+          <BrandIcon glyph={glyph} />
+        ) : icon ? (
+          <img src={resolvePublicAssetUrl(icon)} alt="" />
         ) : (
-          initial
+          name.charAt(0).toUpperCase()
         )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-[0.65rem] font-semibold tracking-wide text-muted-foreground uppercase">
-          {name}
-        </p>
-        <p className="mt-0.5 truncate font-medium text-foreground">{username ?? name}</p>
-      </div>
-      {url ? (
-        <ExternalLink className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
-      ) : (
-        <span className="w-4 shrink-0" aria-hidden />
+      </span>
+      <span className="mg-social__text">
+        <span className="mg-social__name">{name}</span>
+        {username && <span className="mg-social__user">{username}</span>}
+      </span>
+      {url && (
+        <span className="mg-social__out">
+          <Icon name="link" />
+        </span>
       )}
-    </div>
+    </>
   )
 
   if (!url) {
-    return content
+    return (
+      <div aria-hidden={loading} className={cn('mg-card mg-social', loading && 'mg-placeholder')}>
+        {content}
+      </div>
+    )
   }
 
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="group block h-full">
+    <a className="mg-card mg-social" href={url} target="_blank" rel="noopener noreferrer">
       {content}
     </a>
   )

@@ -21,7 +21,7 @@ export function NexusAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold font-heading tracking-tight">Analytics</h2>
+        <h2 data-sky-quiet className="text-[32px]/10 font-bold">Analytics</h2>
         <p className="mt-1 text-sm text-muted-foreground">Visiteurs du portfolio</p>
       </div>
 
@@ -34,7 +34,7 @@ export function NexusAnalyticsPage() {
             {stats.loading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <p className="text-3xl font-bold font-heading text-primary">
+              <p className="text-[32px]/10 font-bold text-accent">
                 {stats.data?.totalVisits ?? 0}
               </p>
             )}
@@ -48,7 +48,7 @@ export function NexusAnalyticsPage() {
             {stats.loading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <p className="text-3xl font-bold font-heading text-accent">
+              <p className="text-[32px]/10 font-bold text-accent">
                 {stats.data?.uniqueIps ?? 0}
               </p>
             )}
@@ -58,7 +58,7 @@ export function NexusAnalyticsPage() {
 
       <Card className="glass overflow-hidden">
         <CardHeader>
-          <CardTitle className="font-heading">Visites récentes</CardTitle>
+          <CardTitle>Visites récentes</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {visitors.loading ? (
@@ -72,24 +72,24 @@ export function NexusAnalyticsPage() {
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border/60 text-left text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-4 py-3 font-medium">IP</th>
-                  <th className="px-4 py-3 font-medium">Lieu</th>
-                  <th className="px-4 py-3 font-medium">Navigateur</th>
-                  <th className="px-4 py-3 font-medium">Appareil</th>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Date</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">IP</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Lieu</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Navigateur</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Appareil</th>
                 </tr>
               </thead>
               <tbody>
                 {visitorList.map((v) => (
                   <tr key={v.id} className="border-b border-border/40">
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 whitespace-nowrap">
                       {new Date(v.createdAt).toLocaleString('fr-FR')}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs">{v.ip}</td>
-                    <td className="px-4 py-3">{v.location}</td>
-                    <td className="px-4 py-3">{v.browser ?? '-'}</td>
-                    <td className="px-4 py-3">{v.device}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 font-mono text-[13px]/[18px]">{v.ip}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">{v.location}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">{v.browser ?? '-'}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">{v.device}</td>
                   </tr>
                 ))}
               </tbody>
@@ -97,8 +97,8 @@ export function NexusAnalyticsPage() {
           )}
         </CardContent>
         {showPagination && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-4 py-3">
-            <p className="text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
+            <p className="text-[13px]/[18px] text-muted-foreground">
               {pagination.total} visite{pagination.total > 1 ? 's' : ''} · page {pagination.page}{' '}
               sur {pagination.totalPages} · {PAGE_SIZE} par page
             </p>

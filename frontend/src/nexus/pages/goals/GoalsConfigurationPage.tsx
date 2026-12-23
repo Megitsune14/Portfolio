@@ -69,7 +69,7 @@ export function GoalsConfigurationPage() {
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <div>
-        <h2 className="text-2xl font-bold font-heading tracking-tight">Configuration Goals</h2>
+        <h2 data-sky-quiet className="text-[32px]/10 font-bold">Configuration Goals</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Genre, taille, poids de référence et poids ciblé
         </p>
@@ -77,7 +77,7 @@ export function GoalsConfigurationPage() {
 
       <Card className="glass">
         <CardHeader>
-          <CardTitle className="font-heading">Profil physique</CardTitle>
+          <CardTitle>Profil physique</CardTitle>
           <CardDescription>
             Ces valeurs servent de base au dashboard et au calcul de l'IMC.
           </CardDescription>
@@ -90,7 +90,7 @@ export function GoalsConfigurationPage() {
                 id="gender"
                 value={gender}
                 onChange={(e) => setGender(e.target.value as NexusGender)}
-                className="flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="flex h-10 w-full rounded-[12px] border border-input bg-card px-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {GENDERS.map((g) => (
                   <option key={g} value={g}>
@@ -137,11 +137,11 @@ export function GoalsConfigurationPage() {
               />
             </div>
             {message && (
-              <p className={`text-sm ${message.includes('Erreur') ? 'text-destructive' : 'text-primary'}`}>
+              <p className={`text-sm ${message.includes('Erreur') ? 'text-destructive' : 'text-accent'}`}>
                 {message}
               </p>
             )}
-            <Button type="submit" disabled={saving} className="glow-primary">
+            <Button type="submit" disabled={saving}>
               {saving ? 'Enregistrement…' : 'Enregistrer'}
             </Button>
           </form>
@@ -150,7 +150,7 @@ export function GoalsConfigurationPage() {
 
       <p className="text-center text-sm text-muted-foreground">
         {profile && (
-          <Link to="/nexus/goals/profile" className="text-primary hover:underline">
+          <Link to="/nexus/goals/profile" className="text-accent hover:underline">
             Retour au profil →
           </Link>
         )}

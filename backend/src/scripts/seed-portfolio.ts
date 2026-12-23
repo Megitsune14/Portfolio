@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../shared/config/env.js';
 import { connectMongo, disconnectMongo } from '../shared/db/mongodb.js';
 import { seedPortfolioData } from '../modules/portfolio/portfolio.seed.js';
 

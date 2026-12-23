@@ -72,9 +72,9 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void 
       to={item.href}
       onClick={onNavigate}
       className={cn(
-        'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+        'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
         active
-          ? 'bg-primary/15 text-primary'
+          ? 'bg-secondary text-accent'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground',
       )}
     >
@@ -93,7 +93,7 @@ function NavSectionBlock({
 }) {
   return (
     <div className="space-y-1">
-      <p className="px-3 pt-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <p className="px-3 pt-1 text-[13px]/[18px] font-semibold text-muted-foreground">
         {section.label}
       </p>
       <div className="space-y-0.5">
@@ -127,9 +127,9 @@ function NexusSidebarContent({
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
-        <Link to="/nexus" className="font-heading text-lg font-semibold" onClick={onNavigate}>
-          <span className="text-gradient">Nexus</span>
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <Link to="/nexus" className="text-2xl font-bold" onClick={onNavigate}>
+          <span className="text-accent">Nexus</span>
         </Link>
         {showClose && onClose && (
           <button
@@ -151,11 +151,11 @@ function NexusSidebarContent({
         <NavSectionBlock section={goalsSection} onNavigate={onNavigate} />
         <NavSectionBlock section={configSection} onNavigate={onNavigate} />
       </nav>
-      <div className="space-y-0.5 border-t border-border/60 p-4">
+      <div className="space-y-0.5 border-t border-border p-4">
         <Link
           to="/"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           Portfolio
@@ -163,7 +163,7 @@ function NexusSidebarContent({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <LogOut className="size-4" />
           Déconnexion
@@ -201,7 +201,7 @@ export function NexusSidebar({ mobileOpen, onMobileOpenChange }: NexusSidebarPro
       {mobileOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-background/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-background/80 lg:hidden"
           aria-label="Fermer le menu"
           onClick={closeMobile}
         />
@@ -209,7 +209,7 @@ export function NexusSidebar({ mobileOpen, onMobileOpenChange }: NexusSidebarPro
 
       <aside
         className={cn(
-          'glass fixed inset-y-0 left-0 z-50 flex h-svh w-64 flex-col border-r border-border/60 transition-transform duration-300 lg:hidden',
+          'bg-(--bg-secondary) fixed inset-y-0 left-0 z-50 flex h-svh w-64 flex-col border-r border-border transition-transform duration-300 lg:hidden',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
         aria-hidden={!mobileOpen}
@@ -217,7 +217,7 @@ export function NexusSidebar({ mobileOpen, onMobileOpenChange }: NexusSidebarPro
         <NexusSidebarContent onNavigate={closeMobile} showClose onClose={closeMobile} />
       </aside>
 
-      <aside className="glass fixed inset-y-0 left-0 z-40 hidden h-svh w-64 flex-col border-r border-border/60 lg:flex">
+      <aside className="bg-(--bg-secondary) fixed inset-y-0 left-0 z-40 hidden h-svh w-64 flex-col border-r border-border lg:flex">
         <NexusSidebarContent />
       </aside>
     </>

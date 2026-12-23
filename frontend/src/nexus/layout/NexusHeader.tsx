@@ -14,7 +14,7 @@ export function NexusHeader({ onMenuClick }: NexusHeaderProps) {
   const title = getNexusPageTitle(pathname)
 
   return (
-    <header className="navbar-shell sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background/80 px-4 py-3 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 py-3 sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
         <Button
           variant="ghost"
@@ -25,7 +25,7 @@ export function NexusHeader({ onMenuClick }: NexusHeaderProps) {
         >
           <Menu className="size-4" />
         </Button>
-        <h1 className="truncate font-heading text-lg font-semibold tracking-tight">{title}</h1>
+        <h1 className="truncate text-xl/7 font-bold">{title}</h1>
       </div>
       <Button
         variant="ghost"

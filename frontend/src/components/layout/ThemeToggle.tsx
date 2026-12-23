@@ -1,5 +1,4 @@
-import { Moon, Sun } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ds/Glyph'
 import { useTheme } from '@/hooks/useTheme'
 import { useTranslation } from '@/i18n/I18nProvider'
 
@@ -8,13 +7,13 @@ export function ThemeToggle() {
   const { t } = useTranslation()
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
+      className="mg-icon-btn"
       onClick={toggleTheme}
       aria-label={isDark ? t('theme.light') : t('theme.dark')}
     >
-      {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-    </Button>
+      <Icon name={isDark ? 'sun' : 'moon'} />
+    </button>
   )
 }

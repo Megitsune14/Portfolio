@@ -2,10 +2,14 @@ import { z } from 'zod';
 import fs from 'fs/promises';
 import dotenv from 'dotenv';
 import path from 'path';
+import { ENV_PATHS } from './env.js';
 
 const generateEnvSchema = async (): Promise<z.ZodObject<any, any>> => {
-  const envPath = path.resolve(process.cwd(), '.env');
-  const envConfig = dotenv.parse(await fs.readFile(envPath));
+  const files = await Promise.all(ENV_PATHS.map((file) => fs.readFile(file, 'utf8').catch((): null => null)));
+  if (files.every((file) => file === null)) {
+    throw new Error('No .env file found. Copy .env.example to .env at the root of the project.');
+  }
+  const envConfig = Object.assign({}, ...files.map((file) => (file ? dotenv.parse(file) : {})));
   const schemaShape: Record<string, z.ZodTypeAny> = {};
 
   const envKeys = Object.keys(envConfig).filter((key) => !key.startsWith('_'));

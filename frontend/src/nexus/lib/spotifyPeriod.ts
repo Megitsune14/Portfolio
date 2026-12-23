@@ -18,7 +18,7 @@ export const SPOTIFY_MONTH_LABELS = [
 ]
 
 export const SPOTIFY_SELECT_CLASS =
-  'flex h-9 w-full min-w-[10rem] rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
+  'flex h-10 w-full min-w-[10rem] rounded-[12px] border border-input bg-card px-3 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50'
 
 export function defaultSpotifyPeriodSelection(): SpotifyPeriodSelection {
   return { mode: 'year', year: SPOTIFY_CURRENT_YEAR, month: 'current' }

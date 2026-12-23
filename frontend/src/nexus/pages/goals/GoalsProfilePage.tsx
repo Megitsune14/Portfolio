@@ -20,7 +20,7 @@ export function GoalsProfilePage() {
       <Card className="glass mx-auto max-w-lg">
         <CardContent className="py-8 text-center">
           <p className="text-muted-foreground">Profil non configuré.</p>
-          <Button asChild className="mt-4 glow-primary">
+          <Button asChild className="mt-4">
             <Link to="/nexus/goals/configuration">Configurer le profil</Link>
           </Button>
         </CardContent>
@@ -46,7 +46,7 @@ export function GoalsProfilePage() {
     <div className="mx-auto max-w-lg space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Profil</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Profil</h2>
           <p className="mt-1 text-sm text-muted-foreground">Informations physiques enregistrées</p>
         </div>
         <Button asChild variant="outline">
@@ -56,7 +56,7 @@ export function GoalsProfilePage() {
 
       <Card className="glass">
         <CardHeader>
-          <CardTitle className="font-heading">Détails</CardTitle>
+          <CardTitle>Détails</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {rows.map((row) => (

@@ -21,6 +21,8 @@ import { AssetPicker } from '../../components/AssetPicker'
 import { LocalizedInput, LocalizedTextarea } from '../../components/LocalizedFields'
 import { useNexusPageTitle } from '../../layout/useNexusPageTitle'
 import type { NexusProject } from '../../types/nexus'
+import { useConfirm } from '../../components/ConfirmProvider'
+import { ErrorText } from '../../components/ErrorText'
 
 const emptyForm = {
   title: emptyLocalized(),
@@ -60,6 +62,7 @@ function parseLinks(text: string) {
 
 export function ConfigProjectsPage() {
   useNexusPageTitle('Projects')
+  const confirm = useConfirm()
   const { data, loading, refetch } = useFetch(getProjects)
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<NexusProject | null>(null)
@@ -124,10 +127,10 @@ export function ConfigProjectsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Projects</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Projects</h2>
           <p className="mt-1 text-sm text-muted-foreground">Projets affichés sur le portfolio (EN / FR)</p>
         </div>
-        <Button onClick={openCreate} className="glow-primary">
+        <Button onClick={openCreate}>
           <Plus className="size-4" />
           Ajouter
         </Button>
@@ -135,7 +138,7 @@ export function ConfigProjectsPage() {
 
       <Card className="glass overflow-hidden">
         <CardHeader>
-          <CardTitle className="font-heading">Liste</CardTitle>
+          <CardTitle>Liste</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {loading ? (
@@ -148,37 +151,37 @@ export function ConfigProjectsPage() {
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border/60 text-left text-muted-foreground">
-                  <th className="px-4 py-3">Ordre</th>
-                  <th className="px-4 py-3">Titre</th>
-                  <th className="px-4 py-3">Description (EN)</th>
-                  <th className="px-4 py-3">Image</th>
-                  <th className="px-4 py-3">Liens</th>
-                  <th className="px-4 py-3">Actions</th>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Ordre</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Titre</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Description (EN)</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Image</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Liens</th>
+                  <th className="px-4 py-3 first:pl-6 last:pr-6">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {projects.map((p) => (
                   <tr key={p.id} className="border-b border-border/40">
-                    <td className="px-4 py-3">{p.order}</td>
-                    <td className="px-4 py-3 font-medium">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">{p.order}</td>
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 font-medium">
                       <div>{p.title.en}</div>
-                      <div className="text-xs text-muted-foreground">{p.title.fr}</div>
+                      <div className="text-[13px]/[18px] text-muted-foreground">{p.title.fr}</div>
                     </td>
-                    <td className="max-w-xs truncate px-4 py-3 text-muted-foreground">
+                    <td className="max-w-xs truncate px-4 py-3 first:pl-6 last:pr-6 text-muted-foreground">
                       {p.description.en || '-'}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">
                       {p.imageUrl ? (
                         <img src={resolvePublicAssetUrl(p.imageUrl)} alt="" className="size-8 rounded object-cover" />
                       ) : (
                         '-'
                       )}
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6 text-muted-foreground">
                       {(p.links ?? []).map((link) => link.label.en).join(' · ') || '-'}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 first:pl-6 last:pr-6">
                       <div className="flex gap-1">
                         <Button variant="ghost" size="icon-sm" onClick={() => openEdit(p)}>
                           <Pencil className="size-4" />
@@ -187,7 +190,7 @@ export function ConfigProjectsPage() {
                           variant="ghost"
                           size="icon-sm"
                           onClick={async () => {
-                            if (confirm('Supprimer ce projet ?')) {
+                            if (await confirm(`Le projet « ${p.title.fr} » sera supprimé définitivement.`)) {
                               await deleteProject(p.id)
                               refetch()
                             }
@@ -257,7 +260,7 @@ export function ConfigProjectsPage() {
               <Label>Ordre</Label>
               <Input type="number" value={form.order} onChange={(e) => setForm({ ...form, order: e.target.value })} />
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <ErrorText>{error}</ErrorText>}
             <Button onClick={handleSave} disabled={saving} className="w-full">
               Enregistrer
             </Button>

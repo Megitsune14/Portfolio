@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils'
 import { useFetch } from '@/hooks/useFetch'
 import { deleteAsset, getAssets, uploadAsset, type AssetFolder } from '../api/nexusApi'
 import { resolvePublicAssetUrl } from '@/lib/assets'
+import { useConfirm } from './ConfirmProvider'
+import { ErrorText } from './ErrorText'
 
 type AssetPickerProps = {
   label: string
@@ -21,6 +23,7 @@ export function AssetPicker({ label, folder, value, onChange }: AssetPickerProps
   const [error, setError] = useState<string | null>(null)
   const assets = data?.assets ?? []
   const folderLabel = `/assets/${folder}`
+  const confirm = useConfirm()
 
   async function handleUpload(file: File | null) {
     if (!file) return
@@ -38,7 +41,7 @@ export function AssetPicker({ label, folder, value, onChange }: AssetPickerProps
   }
 
   async function handleDelete(assetPath: string, filename: string) {
-    if (!confirm(`Supprimer ${filename} ?`)) return
+    if (!(await confirm(`L’image ${filename} sera supprimée définitivement.`))) return
     setDeletingPath(assetPath)
     setError(null)
     try {
@@ -86,20 +89,20 @@ export function AssetPicker({ label, folder, value, onChange }: AssetPickerProps
       </div>
 
       {value && (
-        <div className="flex items-center gap-3 rounded-lg border border-border/60 bg-background/40 p-3">
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-background/40 p-3">
           <img src={resolvePublicAssetUrl(value)} alt="" className="size-12 rounded-md object-contain" />
-          <code className="text-xs text-muted-foreground">{value}</code>
+          <code className="text-[13px]/[18px] text-muted-foreground">{value}</code>
         </div>
       )}
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <ErrorText>{error}</ErrorText>}
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Chargement des assets…</p>
       ) : assets.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucune image dans {folderLabel}. Uploadez-en une.</p>
       ) : (
-        <div className="grid max-h-48 grid-cols-4 gap-2 overflow-y-auto rounded-lg border border-border/60 p-2 sm:grid-cols-5">
+        <div className="grid max-h-48 grid-cols-4 gap-2 overflow-y-auto rounded-lg border border-border p-2 sm:grid-cols-5">
           {assets.map((asset) => (
             <div key={asset.path} className="relative">
               <button
@@ -107,8 +110,8 @@ export function AssetPicker({ label, folder, value, onChange }: AssetPickerProps
                 title={asset.filename}
                 onClick={() => onChange(asset.path)}
                 className={cn(
-                  'w-full overflow-hidden rounded-md border transition-colors hover:border-primary/50',
-                  value === asset.path ? 'border-primary ring-2 ring-primary/30' : 'border-border/60',
+                  'w-full overflow-hidden rounded-md border transition-colors hover:border-input',
+                  value === asset.path ? 'border-primary ring-2 ring-primary' : 'border-border',
                 )}
               >
                 <img
@@ -125,7 +128,7 @@ export function AssetPicker({ label, folder, value, onChange }: AssetPickerProps
                   e.stopPropagation()
                   void handleDelete(asset.path, asset.filename)
                 }}
-                className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-colors hover:bg-destructive hover:text-destructive-foreground disabled:opacity-50"
+                className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border border-border bg-background text-muted-foreground shadow-sm transition-colors hover:border-destructive hover:text-destructive disabled:opacity-50"
               >
                 <X className="size-3" />
               </button>

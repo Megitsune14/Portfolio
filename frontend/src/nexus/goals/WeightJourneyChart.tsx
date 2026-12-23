@@ -127,22 +127,22 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-6 text-sm">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Départ</p>
-          <p className="text-2xl font-bold font-heading text-(--gold)">{startWeight} kg</p>
-          <p className="text-xs text-muted-foreground">{formatTooltipDate(points[0]!.date)}</p>
+          <p className="text-[13px]/[18px] font-medium text-muted-foreground">Départ</p>
+          <p className="text-[32px]/10 font-bold text-nebula">{startWeight} kg</p>
+          <p className="text-[13px]/[18px] text-muted-foreground">{formatTooltipDate(points[0]!.date)}</p>
         </div>
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Actuel</p>
-          <p className="text-2xl font-bold font-heading text-primary">{currentWeight} kg</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[13px]/[18px] font-medium text-muted-foreground">Actuel</p>
+          <p className="text-[32px]/10 font-bold text-accent">{currentWeight} kg</p>
+          <p className="text-[13px]/[18px] text-muted-foreground">
             {formatTooltipDate(points[points.length - 1]!.date)}
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Évolution</p>
+          <p className="text-[13px]/[18px] font-medium text-muted-foreground">Évolution</p>
           <p
-            className={`text-2xl font-bold font-heading ${
-              delta < 0 ? 'text-primary' : delta > 0 ? 'text-accent' : 'text-muted-foreground'
+            className={`text-[32px]/10 font-bold ${
+              delta < 0 ? 'text-accent' : delta > 0 ? 'text-accent' : 'text-muted-foreground'
             }`}
           >
             {delta > 0 ? '+' : ''}
@@ -151,10 +151,10 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
         </div>
         {weightTargets?.profile != null && (
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-[13px]/[18px] font-medium text-muted-foreground">
               Cible profil
             </p>
-            <p className="text-2xl font-bold font-heading text-accent">{weightTargets.profile} kg</p>
+            <p className="text-[32px]/10 font-bold text-accent">{weightTargets.profile} kg</p>
           </div>
         )}
       </div>
@@ -164,10 +164,10 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
           {targetLines.map((line) => (
             <span
               key={line.id}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
+              className={`rounded-md border px-2.5 py-1 text-[13px]/[18px] font-medium ${
                 line.kind === 'profile'
-                  ? 'border-accent/35 bg-accent/10 text-accent'
-                  : 'border-primary/35 bg-primary/10 text-primary'
+                  ? 'border-border bg-secondary text-accent'
+                  : 'border-border bg-secondary text-accent'
               }`}
             >
               {line.label} · {line.weight} kg
@@ -211,7 +211,7 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
           {targetLines.map((line) => {
             const y = yAt(line.weight)
             const strokeClass = line.kind === 'profile' ? 'stroke-accent' : 'stroke-primary'
-            const fillClass = line.kind === 'profile' ? 'fill-accent' : 'fill-primary'
+            const fillClass = line.kind === 'profile' ? 'fill-accent' : 'fill-foreground'
 
             return (
               <g key={`target-${line.id}`}>
@@ -259,7 +259,7 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
                   cx={x}
                   cy={y}
                   r={isStart || isEnd ? 6 : 4}
-                  className={isStart ? 'fill-(--gold)' : 'fill-primary'}
+                  className={isStart ? 'fill-nebula' : 'fill-primary'}
                   stroke="var(--background)"
                   strokeWidth={2}
                 />
@@ -268,7 +268,7 @@ export function WeightJourneyChart({ weightHistory, weightTargets }: WeightJourn
                     x={x}
                     y={y - 14}
                     textAnchor="middle"
-                    className={`text-[11px] font-medium ${isStart ? 'fill-(--gold)' : 'fill-primary'}`}
+                    className={`text-[11px] font-medium ${isStart ? 'fill-nebula' : 'fill-accent'}`}
                   >
                     {point.weight} kg
                   </text>

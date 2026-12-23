@@ -65,13 +65,13 @@ function SummaryCard({
   return (
     <Card className="glass">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="flex items-center gap-2 font-heading text-base">
+        <CardTitle className="flex items-center gap-2 text-base">
           {icon}
           {title}
         </CardTitle>
         <Link
           to={href}
-          className="flex items-center gap-1 text-xs text-primary hover:underline"
+          className="flex items-center gap-1 text-[13px]/[18px] text-accent hover:underline"
         >
           Voir tout
           <ArrowRight className="size-3" />
@@ -101,7 +101,7 @@ function HomeAlerts({
   spotifyConnected: boolean
   spotifySyncError: string | null
 }) {
-  const alerts: { tone: 'info' | 'warning' | 'error'; message: React.ReactNode }[] = []
+  const alerts: { tone: 'info' | 'error'; message: React.ReactNode }[] = []
 
   if (!goalsConfigured) {
     alerts.push({
@@ -138,9 +138,8 @@ function HomeAlerts({
   if (alerts.length === 0) return null
 
   const toneStyles = {
-    info: 'border-primary/35 bg-primary/8 text-foreground',
-    warning: 'border-(--gold)/35 bg-[color-mix(in_srgb,var(--gold)_8%,transparent)] text-foreground',
-    error: 'border-destructive/40 bg-destructive/8 text-destructive',
+    info: 'text-foreground',
+    error: 'border-destructive text-destructive',
   }
 
   return (
@@ -151,7 +150,7 @@ function HomeAlerts({
             {alert.tone === 'error' ? (
               <AlertTriangle className="mt-0.5 size-4 shrink-0" />
             ) : (
-              <Info className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Info className="mt-0.5 size-4 shrink-0 text-accent" />
             )}
             <p>{alert.message}</p>
           </CardContent>
@@ -171,10 +170,10 @@ function RecentVisitsPanel({
   return (
     <Card className="glass overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-heading text-base">Visites récentes</CardTitle>
+        <CardTitle>Visites récentes</CardTitle>
         <Link
           to="/nexus/analytics"
-          className="flex items-center gap-1 text-xs text-primary hover:underline"
+          className="flex items-center gap-1 text-[13px]/[18px] text-accent hover:underline"
         >
           Voir tout
           <ArrowRight className="size-3" />
@@ -192,22 +191,22 @@ function RecentVisitsPanel({
         ) : (
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border/60 text-left text-muted-foreground">
-                <th className="px-4 py-3 font-medium">Date</th>
-                <th className="px-4 py-3 font-medium">Lieu</th>
-                <th className="px-4 py-3 font-medium">Navigateur</th>
-                <th className="hidden px-4 py-3 font-medium sm:table-cell">Appareil</th>
+              <tr className="border-b border-border text-left text-muted-foreground">
+                <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Date</th>
+                <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Lieu</th>
+                <th className="px-4 py-3 first:pl-6 last:pr-6 font-medium">Navigateur</th>
+                <th className="hidden px-4 py-3 first:pl-6 last:pr-6 font-medium sm:table-cell">Appareil</th>
               </tr>
             </thead>
             <tbody>
               {visitors.map((visitor) => (
                 <tr key={visitor.id} className="border-b border-border/40 last:border-0">
-                  <td className="px-4 py-3 whitespace-nowrap">
+                  <td className="px-4 py-3 first:pl-6 last:pr-6 whitespace-nowrap">
                     {formatVisitDate(visitor.createdAt)}
                   </td>
-                  <td className="px-4 py-3">{visitor.location}</td>
-                  <td className="px-4 py-3">{visitor.browser ?? '—'}</td>
-                  <td className="hidden px-4 py-3 sm:table-cell">{visitor.device}</td>
+                  <td className="px-4 py-3 first:pl-6 last:pr-6">{visitor.location}</td>
+                  <td className="px-4 py-3 first:pl-6 last:pr-6">{visitor.browser ?? '—'}</td>
+                  <td className="hidden px-4 py-3 first:pl-6 last:pr-6 sm:table-cell">{visitor.device}</td>
                 </tr>
               ))}
             </tbody>
@@ -230,7 +229,7 @@ function ConfigSummaryCard({
   return (
     <Card className="glass">
       <CardHeader>
-        <CardTitle className="font-heading text-base">Configuration</CardTitle>
+        <CardTitle>Configuration</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
@@ -242,10 +241,10 @@ function ConfigSummaryCard({
           <>
             <Link
               to="/nexus/config/projects"
-              className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/8 px-4 py-3 transition-colors hover:bg-primary/12"
+              className="flex items-center justify-between rounded-xl border border-border px-4 py-3 transition-colors hover:border-input"
             >
               <div className="flex items-center gap-3">
-                <FolderKanban className="size-4 text-primary" />
+                <FolderKanban className="size-4 text-accent" />
                 <div>
                   <p className="font-medium">Projets</p>
                   <p className="text-sm text-muted-foreground">
@@ -259,7 +258,7 @@ function ConfigSummaryCard({
             </Link>
             <Link
               to="/nexus/config/social"
-              className="flex items-center justify-between rounded-xl border border-accent/30 bg-accent/8 px-4 py-3 transition-colors hover:bg-accent/12"
+              className="flex items-center justify-between rounded-xl border border-border px-4 py-3 transition-colors hover:border-input"
             >
               <div className="flex items-center gap-3">
                 <Share2 className="size-4 text-accent" />
@@ -289,10 +288,10 @@ function SpotifyRecentPlays({
   return (
     <Card className="glass">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-heading text-base">Dernières écoutes</CardTitle>
+        <CardTitle>Dernières écoutes</CardTitle>
         <Link
           to="/nexus/spotify"
-          className="flex items-center gap-1 text-xs text-primary hover:underline"
+          className="flex items-center gap-1 text-[13px]/[18px] text-accent hover:underline"
         >
           Voir tout
           <ArrowRight className="size-3" />
@@ -318,7 +317,7 @@ function SpotifyRecentPlays({
                   <p className="truncate font-medium">{play.name}</p>
                   <p className="truncate text-sm text-muted-foreground">{play.artist}</p>
                 </div>
-                <span className="shrink-0 text-xs text-muted-foreground">
+                <span className="shrink-0 text-[13px]/[18px] text-muted-foreground">
                   {formatVisitDate(play.playedAt)}
                 </span>
               </li>
@@ -361,8 +360,8 @@ export function NexusHomePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold font-heading tracking-tight">
-          <span className="text-gradient">Accueil</span>
+        <h2 data-sky-quiet className="text-[32px]/10 font-bold">
+          Accueil
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Vue d'ensemble — analytics, goals, Spotify et configuration
@@ -378,18 +377,18 @@ export function NexusHomePage() {
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         <SummaryCard
           title="Analytics"
-          icon={<BarChart3 className="size-4 text-primary" />}
+          icon={<BarChart3 className="size-4 text-accent" />}
           href="/nexus/analytics"
           loading={stats.loading}
         >
-          <p className="text-3xl font-bold font-heading text-primary">
+          <p className="text-[32px]/10 font-bold text-accent">
             {(stats.data?.totalVisits ?? 0).toLocaleString('fr-FR')}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             visites · {(stats.data?.uniqueIps ?? 0).toLocaleString('fr-FR')} IP uniques
           </p>
           {lastVisit ? (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-[13px]/[18px] text-muted-foreground">
               Dernière visite : {formatVisitDate(lastVisit.createdAt)}
               {lastVisit.location !== 'Inconnu' ? ` · ${lastVisit.location}` : ''}
             </p>
@@ -398,7 +397,7 @@ export function NexusHomePage() {
 
         <SummaryCard
           title="Goals"
-          icon={<Target className="size-4 text-(--gold)" />}
+          icon={<Target className="size-4 text-accent" />}
           href={goalsHref}
           loading={isConfigured && goals.loading}
         >
@@ -408,7 +407,7 @@ export function NexusHomePage() {
             </p>
           ) : (
             <>
-              <p className="text-3xl font-bold font-heading text-(--gold)">
+              <p className="text-[32px]/10 font-bold text-accent">
                 {goals.data?.summary.currentWeight != null
                   ? `${goals.data.summary.currentWeight} kg`
                   : '—'}
@@ -419,7 +418,7 @@ export function NexusHomePage() {
                   ? ` · ${getImcCategoryLabel(goals.data?.summary.bmi)}`
                   : ''}
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-[13px]/[18px] text-muted-foreground">
                 {(goals.data?.summary.activeGoalsCount ?? 0) === 1
                   ? '1 objectif actif'
                   : `${goals.data?.summary.activeGoalsCount ?? 0} objectifs actifs`}
@@ -439,19 +438,19 @@ export function NexusHomePage() {
         >
           {!spotify.data?.connected ? (
             <>
-              <p className="text-3xl font-bold font-heading text-muted-foreground">—</p>
+              <p className="text-[32px]/10 font-bold text-muted-foreground">—</p>
               <p className="mt-1 text-sm text-muted-foreground">Non connecté</p>
             </>
           ) : (
             <>
-              <p className="text-3xl font-bold font-heading text-accent">
+              <p className="text-[32px]/10 font-bold text-accent">
                 {(spotifyWrapped.data?.totalPlays ?? 0).toLocaleString('fr-FR')}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 écoutes ce mois-ci · {spotify.data.displayName ?? 'Compte'}
               </p>
               {spotifyWrapped.data?.todayPlays ? (
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-[13px]/[18px] text-muted-foreground">
                   Aujourd'hui : {spotifyWrapped.data.todayPlays.count.toLocaleString('fr-FR')}{' '}
                   écoute{spotifyWrapped.data.todayPlays.count > 1 ? 's' : ''}
                   {spotifyWrapped.data.todayPlays.estimatedListeningMs > 0
@@ -461,14 +460,14 @@ export function NexusHomePage() {
               ) : null}
               {topTrack ? (
                 <div className="mt-3 rounded-lg border border-border/50 bg-secondary/20 px-3 py-2">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="text-[13px]/[18px] font-medium text-muted-foreground">
                     Top morceau du mois
                   </p>
                   <p className="mt-0.5 truncate font-medium">{topTrack.name}</p>
                   <p className="truncate text-sm text-muted-foreground">{topTrack.artist}</p>
                 </div>
               ) : null}
-              <p className="mt-2 text-xs text-muted-foreground">
+              <p className="mt-2 text-[13px]/[18px] text-muted-foreground">
                 {(spotify.data.totalPlays ?? 0).toLocaleString('fr-FR')} écoutes au total · sync{' '}
                 {formatSyncDate(spotify.data.sync.lastSyncAt)}
               </p>
@@ -491,10 +490,10 @@ export function NexusHomePage() {
           {showWeightChart && goals.data ? (
             <Card className="glass">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="font-heading text-base">Parcours de poids</CardTitle>
+                <CardTitle>Parcours de poids</CardTitle>
                 <Link
                   to="/nexus/goals/dashboard"
-                  className="flex items-center gap-1 text-xs text-primary hover:underline"
+                  className="flex items-center gap-1 text-[13px]/[18px] text-accent hover:underline"
                 >
                   Voir tout
                   <ArrowRight className="size-3" />

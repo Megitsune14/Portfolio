@@ -25,9 +25,11 @@ import {
 import { useNexusPageTitle } from '../../layout/useNexusPageTitle'
 import type { NexusGoal } from '../../types/nexus'
 import { cn } from '@/lib/utils'
+import { useConfirm } from '../../components/ConfirmProvider'
 
 export function GoalsObjectivesPage() {
   useNexusPageTitle('Objectifs')
+  const confirm = useConfirm()
   const { data, loading, refetch } = useFetch(getGoals)
   const [goalDialog, setGoalDialog] = useState(false)
   const [subDialog, setSubDialog] = useState<string | null>(null)
@@ -105,10 +107,10 @@ export function GoalsObjectivesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold font-heading tracking-tight">Objectifs</h2>
+          <h2 data-sky-quiet className="text-[32px]/10 font-bold">Objectifs</h2>
           <p className="mt-1 text-sm text-muted-foreground">Objectifs et sous-objectifs</p>
         </div>
-        <Button onClick={openGoalCreate} className="glow-primary">
+        <Button onClick={openGoalCreate}>
           <Plus className="size-4" />
           Nouvel objectif
         </Button>
@@ -140,7 +142,7 @@ export function GoalsObjectivesPage() {
                     <p className="mt-1 text-sm text-muted-foreground">{goal.description}</p>
                   )}
                   {goal.targetWeightKg != null && (
-                    <p className="mt-1 text-xs text-accent">Cible : {goal.targetWeightKg} kg</p>
+                    <p className="mt-1 text-[13px]/[18px] text-accent">Cible : {goal.targetWeightKg} kg</p>
                   )}
                 </div>
                 <div className="flex shrink-0 gap-1">
@@ -154,7 +156,7 @@ export function GoalsObjectivesPage() {
                     variant="ghost"
                     size="icon-sm"
                     onClick={async () => {
-                      if (confirm('Supprimer cet objectif ?')) {
+                      if (await confirm(`L’objectif « ${goal.title} » sera supprimé définitivement.`)) {
                         await deleteGoal(goal._id)
                         refetch()
                       }
@@ -168,7 +170,7 @@ export function GoalsObjectivesPage() {
                 {goal.subGoals.map((sub) => (
                   <div
                     key={sub._id}
-                    className="flex items-center justify-between rounded-lg border border-primary/20 px-3 py-2"
+                    className="flex items-center justify-between rounded-lg border border-border px-3 py-2"
                   >
                     <span
                       className={cn(
@@ -190,7 +192,7 @@ export function GoalsObjectivesPage() {
                         variant="ghost"
                         size="icon-sm"
                         onClick={async () => {
-                          if (confirm('Supprimer ce sous-objectif ?')) {
+                          if (await confirm(`Le sous-objectif « ${sub.title} » sera supprimé définitivement.`)) {
                             await deleteSubGoal(goal._id, sub._id)
                             refetch()
                           }

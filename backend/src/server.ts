@@ -1,3 +1,4 @@
+import './shared/config/env.js';
 import { errorHandler } from './shared/middleware/errorHandler.js';
 import { corsMiddleware } from './shared/middleware/cors.js';
 import { checkConfig } from './shared/config/checkConfig.js';
@@ -7,8 +8,6 @@ import { logIntegrations } from './shared/utils/utils.js';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
-
-import 'dotenv/config';
 
 import spotifyRouter from './modules/spotify/routes/public.js';
 import riotRouter from './modules/riot/routes.js';

@@ -5,7 +5,7 @@ type Theme = 'light' | 'dark'
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
   const stored = localStorage.getItem('theme') as Theme | null
-  if (stored) return stored
+  if (stored === 'light' || stored === 'dark') return stored
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
@@ -14,10 +14,10 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
+    root.dataset.theme = theme
     localStorage.setItem('theme', theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', theme === 'dark' ? '#07070f' : '#faf6f0')
+    meta?.setAttribute('content', theme === 'dark' ? '#07070f' : '#f8f6ff')
   }, [theme])
 
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))

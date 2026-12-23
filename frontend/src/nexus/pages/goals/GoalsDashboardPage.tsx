@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { StatDivider } from '@/components/stats/StatCardUi'
 import { useFetch } from '@/hooks/useFetch'
 import { getGoalsDashboard } from '../../api/nexusApi'
 import { useNexusPageTitle } from '../../layout/useNexusPageTitle'
@@ -31,15 +30,15 @@ export function GoalsDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold font-heading tracking-tight">Dashboard Goals</h2>
+        <h2 data-sky-quiet className="text-[32px]/10 font-bold">Dashboard Goals</h2>
         <p className="mt-1 text-sm text-muted-foreground">Vue d’ensemble de ta progression</p>
       </div>
 
       {!data?.profile && (
-        <Card className="glass border-accent/35">
-          <CardContent className="py-4 text-sm text-accent">
+        <Card className="glass border-border">
+          <CardContent className="text-sm">
             Profil non configuré.{' '}
-            <Link to="/nexus/goals/configuration" className="underline">
+            <Link to="/nexus/goals/configuration" className="font-semibold text-accent underline underline-offset-4">
               Configurer maintenant
             </Link>
           </CardContent>
@@ -52,7 +51,7 @@ export function GoalsDashboardPage() {
             <CardTitle className="text-sm text-muted-foreground">Poids actuel</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold font-heading text-(--gold)">
+            <p className="text-[32px]/10 font-bold text-accent">
               {summary?.currentWeight != null ? `${summary.currentWeight} kg` : '-'}
             </p>
           </CardContent>
@@ -62,7 +61,7 @@ export function GoalsDashboardPage() {
             <CardTitle className="text-sm text-muted-foreground">Taille</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold font-heading text-primary">
+            <p className="text-[32px]/10 font-bold text-accent">
               {summary?.heightCm != null ? `${summary.heightCm} cm` : '-'}
             </p>
           </CardContent>
@@ -72,7 +71,7 @@ export function GoalsDashboardPage() {
             <CardTitle className="text-sm text-muted-foreground">IMC</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold font-heading text-accent">
+            <p className="text-[32px]/10 font-bold text-accent">
               {formatImcValue(summary?.bmi)}
             </p>
             {getImcCategoryLabel(summary?.bmi) ? (
@@ -87,18 +86,16 @@ export function GoalsDashboardPage() {
             <CardTitle className="text-sm text-muted-foreground">Objectifs actifs</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold font-heading text-primary">
+            <p className="text-[32px]/10 font-bold text-accent">
               {summary?.activeGoalsCount ?? 0}
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <StatDivider />
-
       <Card className="glass">
         <CardHeader>
-          <CardTitle className="font-heading">Parcours de poids</CardTitle>
+          <CardTitle>Parcours de poids</CardTitle>
         </CardHeader>
         <CardContent>
           <WeightJourneyChart
